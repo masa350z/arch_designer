@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "notes": "High-layer elements must map to mid-layer modules and (optionally) code paths.",
+  "modules": [
+    {
+      "module_id": "mod.web",
+      "title": "Web Edge",
+      "doc": "src/web/MODULE.md",
+      "paths": ["src/web/**"],
+      "arch_refs": ["containers.container.web"],
+      "contracts": ["contract.web_to_api.http"]
+    },
+    {
+      "module_id": "mod.api",
+      "title": "API Boundary",
+      "doc": "src/api/MODULE.md",
+      "paths": ["src/api/**"],
+      "arch_refs": ["containers.container.api", "data.datastore.primary_db"],
+      "contracts": ["contract.web_to_api.http", "contract.api_to_db.sql"]
+    }
+  ],
+  "contracts": [
+    {
+      "contract_id": "contract.web_to_api.http",
+      "kind": "request/response",
+      "owner_module": "mod.api",
+      "defined_in": "src/api/MODULE.md"
+    },
+    {
+      "contract_id": "contract.api_to_db.sql",
+      "kind": "data",
+      "owner_module": "mod.api",
+      "defined_in": "src/api/MODULE.md"
+    }
+  ]
+}
